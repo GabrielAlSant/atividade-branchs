@@ -1,4 +1,4 @@
-const tarefas = [];
+let tarefas = [];
 
 function adicionarTarefa() {
     const input = document.getElementById("novaTarefa");
@@ -6,9 +6,12 @@ function adicionarTarefa() {
 
     if (texto === "") return;
 
-    tarefas.push(texto);
-    atualizarLista();
+    tarefas.push({
+        id: Date.now(),
+        descricao: texto
+    });
 
+    atualizarLista();
     input.value = "";
 }
 
@@ -16,6 +19,6 @@ function atualizarLista() {
     const lista = document.getElementById("lista");
 
     lista.innerHTML = tarefas
-        .map(tarefa => `<li>${tarefa}</li>`)
+        .map(tarefa => `<li data-id="${tarefa.id}">${tarefa.descricao}</li>`)
         .join("");
 }
