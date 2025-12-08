@@ -26,3 +26,50 @@
     background: #d62828;
 }
 
+.btn-edit {
+    margin-left: 10px;
+    background: #0077cc;
+    border: none;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-edit:hover {
+    background: #005fa3;
+}
+
+.btn-save {
+    background: #4caf50;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    margin-left: 5px;
+    cursor: pointer;
+}
+
+.btn-save:hover {
+    background: #3e8e41;
+}
+
+.btn-cancel {
+    background: #777;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    margin-left: 5px;
+    cursor: pointer;
+}
+
+.btn-cancel:hover {
+    background: #555;
+}
+
+.input-edit {
+    padding: 5px;
+    width: 60%;
+    margin-right: 5px;
+}
