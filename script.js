@@ -19,6 +19,16 @@ function atualizarLista() {
     const lista = document.getElementById("lista");
 
     lista.innerHTML = tarefas
-        .map(tarefa => `<li data-id="${tarefa.id}">${tarefa.descricao}</li>`)
+        .map(tarefa => `
+            <li data-id="${tarefa.id}">
+                ${tarefa.descricao}
+                <button class="btn-delete" onclick="removerTarefa(${tarefa.id})">X</button>
+            </li>
+        `)
         .join("");
+}
+
+function removerTarefa(id) {
+    tarefas = tarefas.filter(t => t.id !== id);
+    atualizarLista();
 }
