@@ -1,5 +1,42 @@
 let tarefas = [];
 
+const filtroInput = document.getElementById("filtro");
+
+function renderizarComFiltro(listaFiltrada) {
+    const ul = document.getElementById("lista");
+    ul.innerHTML = "";
+
+    listaFiltrada.forEach((tarefa, index) => {
+        const li = document.createElement("li");
+        li.textContent = tarefa.texto;
+
+        const editarBtn = document.createElement("button");
+        editarBtn.textContent = "Editar";
+        editarBtn.onclick = () => editarTarefa(index);
+
+        const deletarBtn = document.createElement("button");
+        deletarBtn.textContent = "Excluir";
+        deletarBtn.onclick = () => deletarTarefa(index);
+
+        li.appendChild(editarBtn);
+        li.appendChild(deletarBtn);
+
+        ul.appendChild(li);
+    });
+}
+
+
+filtroInput.addEventListener("input", function () {
+    const texto = filtroInput.value.toLowerCase();
+
+    const filtradas = tarefas.filter(tarefa =>
+        tarefa.texto.toLowerCase().includes(texto)
+    );
+
+    renderizarComFiltro(filtradas);
+});
+
+
 function adicionarTarefa() {
     const input = document.getElementById("novaTarefa");
     const texto = input.value.trim();
@@ -22,7 +59,6 @@ function atualizarLista() {
         .map(tarefa => `
             <li data-id="${tarefa.id}">
                 <span class="texto">${tarefa.descricao}</span>
-
                 <button class="btn-edit" onclick="editarTarefa(${tarefa.id})">Editar</button>
                 <button class="btn-delete" onclick="removerTarefa(${tarefa.id})">X</button>
             </li>
