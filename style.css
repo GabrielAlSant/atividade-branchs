@@ -10,3 +10,19 @@
 #lista li:hover {
     transform: scale(1.02);
 }
+
+
+.btn-delete {
+    float: right;
+    background: #ff3b3b;
+    border: none;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-delete:hover {
+    background: #d62828;
+}
+
